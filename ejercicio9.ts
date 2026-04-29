@@ -33,8 +33,3 @@ function convertirUnidad(valor: number, desde: Unidad, hacia: Unidad): number {
 
   return Math.round(valorEnMetros / 1000);
 }
-
-// TODO para ti:
-// 1) Crear 4 pruebas con console.log
-// 2) Redondear resultado a 2 decimales (opcional)
-// 3) Intentar version con objeto de factores en lugar de if/else
