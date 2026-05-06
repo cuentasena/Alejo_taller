@@ -9,22 +9,12 @@ type CampoFormulario = {
 function obtenerCamposInvalidos(campos: CampoFormulario[]): string[] {
   return campos
     .filter((campo: CampoFormulario) => {
-      if (campo.tipo === "texto") {
-        return (
-          typeof campo.valor !== "string" || campo.valor.trim().length === 0
-        );
+      if (campo.tipo === "numero") return typeof campo.valor !== "number";
+      if (campo.tipo === "texto") return typeof campo.valor !== "string";
+      if (campo.tipo === "email") {
+        return typeof campo.valor !== "string" || !campo.valor.includes("@");
       }
-
-      if (campo.tipo === "numero") {
-        return typeof campo.valor !== "number" || Number.isNaN(campo.valor);
-      }
-
-      if (typeof campo.valor !== "string") {
-        return true;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      return !emailRegex.test(campo.valor);
+      return false;
     })
     .map((campo: CampoFormulario) => campo.nombre);
 }
@@ -36,3 +26,4 @@ const camposDemo: CampoFormulario[] = [
 ];
 
 console.log("Campos invalidos:", obtenerCamposInvalidos(camposDemo));
+
