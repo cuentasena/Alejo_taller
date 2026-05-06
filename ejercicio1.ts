@@ -1,4 +1,4 @@
-type TaskStatus = "pendiente" | "en_progreso" | "finalizada";
+type TaskStatus = "pendiente" | "en progreso" | "finalizada";
 type Task = {
 id: number;
 description: string;
